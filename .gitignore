@@ -1,0 +1,12 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+private_data/
+local_dashboard/
+public_dashboard/
+*.sqlite3
+*.xlsx
+*.csv
+*.zip

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Termites FRN Monitoring Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="dashboard_polish.css">
+</head>
+
+<body>
+<div style="background:#fff0bf;color:#513600;padding:12px;text-align:center;font-weight:bold" role="status">DEMONSTRATION ONLY - synthetic assessment data; not actual SOFDI findings. Do not use for reporting.</div>
+
+    <!-- DASHBOARD HEADER -->
+
+    <header class="dashboard-header">
+
+    <div class="header-content">
+
+        <div class="brand-container">
+
+            <img src="assets/sofdi-logo.png" onerror="this.style.display='none'"
+                 alt="SOFDI Logo"
+                 class="organisation-logo">
+
+            <div class="brand">
+
+                <h1>TERMITES FRN DASHBOARD</h1>
+
+                <p>
+                    Implementation Follow-up &
+                    Homestead Research Monitoring
+                </p>
+
+                <span>
+                    SRS 2026 | Vihiga & Kakamega Counties
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="data-status">
+
+            <span id="connection-status">
+                ● Awaiting Kobo connection
+            </span>
+
+            <p>
+                Last updated:
+                <span id="last-updated">—</span>
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="header-credit">
+
+        <span>Prepared by:</span>
+
+        <strong>Iddi | M&E Officer</strong>
+
+        <span>SOFDI</span>
+
+    </div>
+
+</header>
+
+
+    <!-- NAVIGATION TABS -->
+
+    <nav class="dashboard-nav">
+
+        <button class="tab active" data-page="background">
+            Background & Objectives
+        </button>
+
+        <button class="tab" data-page="overview">
+            Overview
+        </button>
+
+        <button class="tab" data-page="farmers">
+            Farmers
+        </button>
+
+        <button class="tab" data-page="interventions">
+            Interventions
+        </button>
+
+        <button class="tab" data-page="infestation">
+            Infestation
+        </button>
+
+        <button class="tab" data-page="comparison">
+            Current vs Previous
+        </button>
+
+        <button class="tab" data-page="weather">
+            Weather & Climate
+        </button>
+
+        <button class="tab" data-page="maize">
+            Maize Varieties
+        </button>
+
+        <button class="tab" data-page="homestead">
+            Homestead Research
+        </button>
+
+        <button class="tab" data-page="learning">
+            Farmer Learning
+        </button>
+
+        <button class="tab" data-page="action">
+            Action Plan
+        </button>
+
+    </nav>
+
+
+    <!-- GLOBAL FILTERS -->
+
+    <section class="filters">
+
+        <div class="filter-group">
+            <label for="county-filter">County</label>
+
+            <select id="county-filter">
+                <option value="all">All Counties</option>
+                <option value="vihiga">Vihiga</option>
+                <option value="kakamega">Kakamega</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="region-filter">Region</label>
+
+            <select id="region-filter">
+                <option value="all">All Regions</option>
+                <option>Vihiga Mhac Agroecology</option>
+                <option>Vihiga SF</option>
+                <option>Hamisi</option>
+                <option>Emasatsi</option>
+                <option>Khumusalaba</option>
+                <option>Khumailo</option>
+                <option>Khwisero</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="season-filter">Season</label>
+
+            <select id="season-filter">
+                <option value="all">All Seasons</option>
+                <option>LRS 2026</option>
+                <option>SRS 2026</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="damage-filter">Termite Situation</label>
+
+            <select id="damage-filter">
+                <option value="all">All Farmers</option>
+                <option value="yes">Crop Damage</option>
+                <option value="no">No Crop Damage</option>
+                <option value="unsure">Not Sure</option>
+            </select>
+        </div>
+
+        <button id="reset-filters">
+            Reset Filters
+        </button>
+
+    </section>
+
+
+    <!-- DASHBOARD CONTENT -->
+
+    <main class="dashboard-content">
+
+
+        <!-- PAGE 1: BACKGROUND AND OBJECTIVES -->
+
+        <section id="background" class="page active">
+
+            <h2>Background & Objectives</h2>
+
+            <div class="two-column">
+
+                <article class="panel">
+
+                    <h3>Background</h3>
+
+                    <p>
+                        The Termite Farmer Research Network (FRN)
+                        conducted farmer-led research during the
+                        Long Rain Season of 2025.
+                    </p>
+
+                    <p>
+                        Due to rainfall-related challenges, the trials
+                        were repeated during the Short Rain Season
+                        of 2025.
+                    </p>
+
+                    <p>
+                        A subsequent review meeting at MHAC provided
+                        an opportunity for farmers to discuss research
+                        findings, share experiences and agree on
+                        agroecological termite management practices
+                        for implementation.
+                    </p>
+
+                    <p>
+                        Farmers also identified termite damage within
+                        homesteads as an additional area requiring
+                        further research.
+                    </p>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>Assessment Objectives</h3>
+
+                    <ul>
+                        <li>Understand the current termite situation.</li>
+
+                        <li>Assess implementation of agreed interventions.</li>
+
+                        <li>Establish the influence of rainfall and dry spells.</li>
+
+                        <li>Document changes in termite-induced crop damage.</li>
+
+                        <li>Monitor homestead research progress.</li>
+
+                        <li>Document farmer learning and innovations.</li>
+
+                        <li>Identify challenges and support requirements.</li>
+                    </ul>
+
+                </article>
+
+            </div>
+
+            <article class="panel">
+
+                <h3>Overall Objective</h3>
+
+                <p>
+                    To establish the extent to which farmers have
+                    translated Termite FRN research findings into
+                    practical farming interventions, understand
+                    the current termite situation and assess progress
+                    in homestead termite management research.
+                </p>
+
+            </article>
+
+            <article class="panel">
+
+                <h3>FRN Implementation Journey</h3>
+
+                <div class="timeline">
+
+                    <div class="timeline-item">
+                        <h4>LRS 2025</h4>
+                        <p>Initial Research Trials</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>SRS 2025</h4>
+                        <p>Repeat Research Trials</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>MHAC Review</h4>
+                        <p>Findings and Agreed Interventions</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Implementation</h4>
+                        <p>Farmer Adoption of Practices</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>M&E Follow-up</h4>
+                        <p>Current Assessment</p>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- PAGE 2: OVERVIEW -->
+
+        <section id="overview" class="page">
+
+            <h2>Report Overview</h2>
+
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+                    <p>Target Farmers</p>
+                    <h2>45</h2>
+                </div>
+
+                <div class="kpi-card">
+                    <p>Farmers Assessed</p>
+                    <h2 id="farmers-assessed">—</h2>
+                </div>
+
+                <div class="kpi-card">
+                    <p>Counties</p>
+                    <h2>2</h2>
+                </div>
+
+                <div class="kpi-card">
+                    <p>Regions</p>
+                    <h2>7</h2>
+                </div>
+
+                <div class="kpi-card">
+                    <p>Reporting Crop Damage</p>
+                    <h2 id="damage-rate">—</h2>
+                </div>
+
+                <div class="kpi-card">
+                    <p>No Crop Damage</p>
+                    <h2 id="no-damage-rate">—</h2>
+                </div>
+
+                <div class="kpi-card">
+                    <p>Intervention Adoption</p>
+                    <h2 id="adoption-rate">—</h2>
+                </div>
+
+                <div class="kpi-card">
+                    <p>Reduced Termite Damage</p>
+                    <h2 id="reduced-damage">—</h2>
+                </div>
+
+            </div>
+
+            <div class="two-column">
+
+                <div class="panel">
+                    <h3>Current Termite Situation</h3>
+                    <div id="termite-situation-chart"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Intervention Adoption</h3>
+                    <div id="adoption-chart"></div>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h3>Regional Assessment Coverage</h3>
+                <div id="regional-coverage"></div>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 3: FARMERS -->
+
+        <section id="farmers" class="page">
+            <h2>Farmer-Level Monitoring</h2>
+
+            <div class="panel">
+                <h3>Regional Farmer Register</h3>
+                <div id="farmer-register">
+                    Awaiting Kobo data connection.
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Farmer Intervention Matrix</h3>
+                <div id="farmer-matrix"></div>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 4: INTERVENTIONS -->
+
+        <section id="interventions" class="page">
+            <h2>Implementation of Agreed Interventions</h2>
+
+            <div class="panel">
+                <h3>Intervention Adoption and Status</h3>
+                <div id="intervention-chart"></div>
+            </div>
+
+            <div class="panel">
+                <h3>Quality of Implementation</h3>
+                <div id="implementation-quality"></div>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 5: INFESTATION -->
+
+        <section id="infestation" class="page">
+            <h2>Termite Infestation & Crop Damage</h2>
+
+            <div class="two-column">
+
+                <div class="panel">
+                    <h3>Estimated Crop Damage Incidence</h3>
+                    <div id="infestation-chart"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Crops Most Affected</h3>
+                    <div id="affected-crops-chart"></div>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h3>Areas Most Affected</h3>
+                <div id="affected-areas-chart"></div>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 6: CURRENT VS PREVIOUS -->
+
+        <section id="comparison" class="page">
+            <h2>Current vs Previous Termite Situation</h2>
+
+            <div class="panel">
+                <h3>Reported Changes in Termite Damage</h3>
+                <div id="damage-comparison-chart"></div>
+            </div>
+
+            <div class="two-column">
+
+                <div class="panel">
+                    <h3>Why Damage Persists</h3>
+                    <div id="persistent-damage"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Why Damage Has Reduced</h3>
+                    <div id="reduced-damage-factors"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 7: WEATHER -->
+
+        <section id="weather" class="page">
+            <h2>Weather & Climate</h2>
+
+            <div class="two-column">
+
+                <div class="panel">
+                    <h3>Rainfall and Termite Damage</h3>
+                    <div id="rainfall-chart"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Dry Spells and Crop Damage</h3>
+                    <div id="dry-spell-chart"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 8: MAIZE VARIETIES -->
+
+        <section id="maize" class="page">
+            <h2>Local vs Hybrid Maize</h2>
+
+            <div class="two-column">
+
+                <div class="panel">
+                    <h3>Maize Types Planted</h3>
+                    <div id="maize-types-chart"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Farmer Variety Preferences</h3>
+                    <div id="maize-preference-chart"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 9: HOMESTEAD RESEARCH -->
+
+        <section id="homestead" class="page">
+            <h2>Homestead Termite Management Research</h2>
+
+            <div class="two-column">
+
+                <div class="panel">
+                    <h3>Organic Waste Pit Research</h3>
+                    <div id="waste-pit-research"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Tephrosia Research</h3>
+                    <div id="tephrosia-research"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 10: FARMER LEARNING -->
+
+        <section id="learning" class="page">
+            <h2>Farmer Learning & Innovations</h2>
+
+            <div class="panel">
+                <h3>Farmer Experiences</h3>
+                <div id="farmer-experiences"></div>
+            </div>
+
+            <div class="panel">
+                <h3>Farmer Innovations and Knowledge Sharing</h3>
+                <div id="farmer-innovations"></div>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 11: ACTION PLAN -->
+
+        <section id="action" class="page">
+            <h2>Challenges, Recommendations & Action Plan</h2>
+
+            <div class="panel">
+                <h3>Implementation Challenges</h3>
+                <div id="challenges-chart"></div>
+            </div>
+
+            <div class="panel">
+                <h3>Priority Follow-up Actions</h3>
+                <div id="action-plan-table"></div>
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="dashboard-footer">
+
+        <p>
+            Termites Farmer Research Network |
+            Monitoring & Evaluation
+        </p>
+
+        <p>
+            Data Source: KoboToolbox
+        </p>
+
+    </footer>
+
+
+    <script src="dashboard.js"></script>
+    <script src="interventions.js"></script>
+
+<script src="remaining_analytics.js"></script>
+<script src="browser_refresh.js"></script>
+<script src="quality_centre.js"></script>
+<script src="reporting_centre.js"></script>
+<script src="advanced_visuals.js"></script>
+</body>
+</html>
+<footer class="dashboard-footer">
+
+    <p>
+        SOFDI | Termites Farmer Research Network
+    </p>
+
+    <p>
+        Prepared by: Iddi — M&E Officer
+    </p>
+
+    <p>
+        Data Source: KoboToolbox | SRS 2026
+    </p>
+
+</footer>

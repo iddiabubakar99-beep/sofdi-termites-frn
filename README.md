@@ -1,0 +1,7 @@
+# SOFDI Termites FRN - cloud demonstration
+
+This package is a separate, password-protected demonstration of the original interface, using synthetic test records only. Do not connect live Kobo credentials or enter actual farmer or management information. The historical background text is retained from the supplied dashboard; all current demonstration statistics are artificial. Some questionnaire fields have no synthetic responses, so their charts may show no data. The SOFDI logo was not supplied; copy an approved logo to assets/sofdi-logo.png before upload if desired.
+
+Render: Python runtime, main branch, root directory blank, build `pip install -r requirements.txt`, start `python cloud_server.py`, health path `/healthz`. Set DASHBOARD_USER and DASHBOARD_PASSWORD (at least 16 characters) using Render environment variables. APP_ORIGIN defaults to https:// plus RENDER_EXTERNAL_HOSTNAME; set explicitly to the exact HTTPS service origin if needed. Do not commit passwords. Browser HTTP Basic authentication is for this demo only. All authenticated demo users can perform demo actions. Live synchronization is disabled. Free-instance files and demo actions are ephemeral. Production deployment needs reviewed authentication/roles, persistent storage, scheduling, data protection and testing. Do not use this server for production records.
+
+The original local project is unchanged. This ZIP should be extracted to its own folder, never over the original project.

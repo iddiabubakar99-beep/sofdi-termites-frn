@@ -1,0 +1,675 @@
+/* ==========================================
+   TERMITE FRN MONITORING DASHBOARD
+   Main Stylesheet
+   ========================================== */
+
+:root {
+    --primary: #244b37;
+    --primary-light: #428578;
+    --primary-dark: #173526;
+    --accent: #b58c53;
+    --background: #f2f5f1;
+    --white: #ffffff;
+    --text: #26352d;
+    --muted: #68776e;
+    --border: #dce5dc;
+    --danger: #b45343;
+    --warning: #d4a34c;
+    --success: #39836c;
+    --shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+button,
+select,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* DASHBOARD HEADER */
+
+.dashboard-header {
+    background: linear-gradient(
+        110deg,
+        #173526,
+        #244b37,
+        #35634c
+    );
+    color: white;
+    padding: 28px 32px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.brand h1 {
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    font-size: 15px;
+    color: #dce9df;
+    margin-top: 4px;
+}
+
+.brand span {
+    font-size: 12px;
+    color: #b8d2bf;
+}
+
+.data-status {
+    text-align: right;
+    font-size: 12px;
+}
+
+#connection-status {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 7px 14px;
+    color: #f4d58d;
+}
+
+.data-status p {
+    margin-top: 8px;
+    color: #dce9df;
+}
+
+/* TOP NAVIGATION TABS */
+
+.dashboard-nav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--white);
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+}
+
+.tab {
+    flex-shrink: 0;
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+}
+
+.tab:hover {
+    background: #e8efe8;
+    color: var(--primary);
+}
+
+.tab.active {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* GLOBAL FILTERS */
+
+.filters {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: var(--white);
+    padding: 18px 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 150px;
+    gap: 5px;
+}
+
+.filter-group label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filter-group select {
+    width: 100%;
+    min-height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: var(--text);
+    background: var(--white);
+}
+
+#reset-filters {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#reset-filters:hover {
+    color: white;
+    background: var(--primary);
+}
+
+/* MAIN DASHBOARD CONTENT */
+
+.dashboard-content {
+    padding: 25px 30px;
+    width: 100%;
+    flex: 1;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 0.25s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+.page > h2 {
+    font-size: 25px;
+    color: var(--primary);
+    margin-bottom: 22px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CONTENT PANELS */
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.panel h3 {
+    font-size: 17px;
+    color: var(--primary);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel p {
+    margin-bottom: 12px;
+    color: #43534a;
+}
+
+.panel p:last-child {
+    margin-bottom: 0;
+}
+
+.panel ul {
+    padding-left: 20px;
+}
+
+.panel li {
+    margin-bottom: 10px;
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* KPI CARDS */
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.kpi-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary-light);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.kpi-card p {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.kpi-card h2 {
+    font-size: 35px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* FRN IMPLEMENTATION TIMELINE */
+
+.timeline {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.timeline-item {
+    position: relative;
+    background: #e8f0e7;
+    border-top: 4px solid var(--primary-light);
+    border-radius: 8px;
+    padding: 20px 12px;
+    text-align: center;
+}
+
+.timeline-item h4 {
+    color: var(--primary);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.timeline-item p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.timeline-item:last-child {
+    background: var(--primary);
+    border-top-color: var(--accent);
+}
+
+.timeline-item:last-child h4,
+.timeline-item:last-child p {
+    color: white;
+}
+
+/* CHART CONTAINERS */
+
+[id$="-chart"] {
+    width: 100%;
+    min-height: 280px;
+}
+
+#regional-coverage,
+#farmer-register,
+#farmer-matrix,
+#implementation-quality,
+#action-plan-table {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#farmer-register {
+    max-height: 550px;
+    overflow-y: auto;
+}
+
+/* DATA TABLES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+thead {
+    background: var(--primary);
+    color: var(--white);
+}
+
+th,
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+    background: #f7f9f6;
+}
+
+tbody tr:hover {
+    background: #e9f1e8;
+}
+
+/* INDICATOR STATUS CLASSES */
+
+.status-good {
+    color: var(--success);
+    background: #e3f1e7;
+    padding: 4px 9px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.status-warning {
+    color: #89631e;
+    background: #faf0d9;
+    padding: 4px 9px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.status-danger {
+    color: var(--danger);
+    background: #f9e7e3;
+    padding: 4px 9px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* DASHBOARD FOOTER */
+
+.dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--primary-dark);
+    color: #dce9df;
+    padding: 18px 30px;
+    font-size: 11px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+
+    .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .dashboard-content {
+        padding: 20px;
+    }
+
+    .timeline {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .brand h1 {
+        font-size: 23px;
+    }
+
+    .data-status {
+        text-align: left;
+    }
+
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-header {
+        padding: 20px;
+    }
+
+    .filters {
+        padding: 15px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .dashboard-content {
+        padding: 12px;
+    }
+
+    .timeline {
+        grid-template-columns: 1fr;
+    }
+
+    .kpi-card {
+        padding: 12px;
+    }
+
+    .kpi-card h2 {
+        font-size: 27px;
+    }
+
+}
+
+/* LANDSCAPE PRINT SETTINGS */
+
+@page {
+    size: A4 landscape;
+    margin: 12mm;
+}
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .dashboard-nav,
+    .filters,
+    .data-status {
+        display: none;
+    }
+
+    .dashboard-content {
+        padding: 0;
+    }
+
+    .panel,
+    .kpi-card {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .dashboard-header,
+    .dashboard-footer,
+    .timeline-item,
+    .kpi-card {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+}
+/* ==========================================
+   SOFDI BRANDING AND REPORT ATTRIBUTION
+   ========================================== */
+
+.brand-container {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.organisation-logo {
+    width: 120px;
+    height: 100px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.header-credit {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 13px;
+}
+
+.header-credit span {
+    color: #b8d2bf;
+}
+
+.header-credit strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+
+    .organisation-logo {
+        width: 85px;
+        height: 85px;
+    }
+
+    .brand-container {
+        gap: 14px;
+    }
+
+    .brand h1 {
+        font-size: 21px;
+    }
+
+    .header-credit {
+        font-size: 12px;
+    }
+
+}
+/* ==========================================
+   DASHBOARD EMPTY DATA STATES
+   ========================================== */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 30px;
+    text-align: center;
+    background: #f8faf7;
+    border: 1px dashed #cbd9cb;
+    border-radius: 8px;
+}
+
+.empty-state-icon {
+    font-size: 40px;
+    color: #86a590;
+    margin-bottom: 12px;
+}
+
+.empty-state h4 {
+    font-size: 15px;
+    color: #244b37;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    font-size: 12px;
+    color: #68776e;
+    max-width: 300px;
+}
+
+/* Navigation scrollbar */
+
+.dashboard-nav::-webkit-scrollbar {
+    height: 5px;
+}
+
+.dashboard-nav::-webkit-scrollbar-track {
+    background: #f2f5f1;
+}
+
+.dashboard-nav::-webkit-scrollbar-thumb {
+    background: #a6bca9;
+    border-radius: 10px;
+}
+/* SOFDI advanced charts */
+.sofdi-viz{background:#fff;border:1px solid #d8e4dc;border-radius:12px;padding:20px;margin:16px 0;color:#244b37;box-shadow:0 3px 12px #244b370b;min-width:0;overflow-wrap:anywhere}.sofdi-viz h3{margin:0 0 16px;font-size:1.15rem}.sofdi-viz p,.sofdi-viz figcaption{font-size:.85rem;color:#52665b;line-height:1.5}.sofdi-donut-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}.sofdi-donut{margin:0;text-align:center}.sofdi-donut h4{margin:0;font-size:.95rem}.sofdi-donut svg{width:100%;max-width:170px;display:block;margin:auto}.sofdi-bar{margin:13px 0}.sofdi-bar>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:.88rem}.sofdi-track{height:12px;background:#e2ebe5;border-radius:8px;overflow:hidden;margin-top:5px}.sofdi-track>div{height:100%;border-radius:8px}@media print{.sofdi-viz{box-shadow:none;break-inside:avoid}}

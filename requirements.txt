@@ -1,0 +1,13 @@
+
+requests
+pandas
+numpy
+python-dotenv
+openpyxl
+plotly
+python-docx
+reportlab
+matplotlib
+Pillow
+gunicorn
+Flask

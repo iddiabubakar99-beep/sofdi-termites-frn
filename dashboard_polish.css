@@ -1,0 +1,14 @@
+/* Scoped polish; does not change page visibility or navigation. */
+#sofdi-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 18px;margin:12px 0;background:#edf4ef;border:1px solid #cddfd2;border-radius:10px;color:#244b37;font:inherit}
+#sofdi-controls .sofdi-sync-info{flex:1;min-width:220px;font-size:13px;line-height:1.5}
+#sofdi-controls .sofdi-sync-buttons{display:flex;gap:8px;flex-wrap:wrap}
+#sofdi-controls button{font:inherit;font-size:13px;font-weight:600;padding:10px 14px;border:1px solid #244b37;background:#fff;color:#244b37;border-radius:7px;cursor:pointer}
+#sofdi-controls button:last-child{background:#244b37;color:#fff}
+#sofdi-controls button:disabled{opacity:.55;cursor:not-allowed}
+#sofdi-controls button:focus-visible,.tab:focus-visible{outline:3px solid #b58c53;outline-offset:3px}
+.page .panel{border-radius:10px;box-shadow:0 2px 8px rgba(36,75,55,.07)}
+.page table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.page th,.page td{padding:9px 10px;border-bottom:1px solid #dce5dc;text-align:left}
+.page th{background:#edf4ef;color:#244b37}
+.page tbody tr:hover{background:#f3f7f3}
+@media(max-width:650px){#sofdi-controls .sofdi-sync-buttons{width:100%}#sofdi-controls button{flex:1}}
